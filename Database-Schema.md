@@ -17,24 +17,25 @@
 + index on `session_token, unique: true`
 + `has_many followers`
 + `has_many follows`
-+ `has_many subscribers`
-+ `has_many subscriptions`
-+ `has_many vods`
-  
-## `VODS`
-| **column name** | **data type** | **details**                  |
-|-----------------|---------------|------------------------------|
-| id              | integer       | not null, primary key        |
-| title           | string        | not_null                     |
-| description     | string        | not null,                    |
-| views           | integer       | not null                     |
-| created_at      | dateTime      | not null                     |
-| updated_at      | dateTime      | not null                     |
-| user_id         | integer       | not null,indexed,foreign key |
++ `has_many followed channels`
++ `has_one channel`
 
-+ `user_id` references `users`
-+ index on `user_id`
-+ `belongs_to user`
+  
+## `channels`
+| **column name**      | **data type** | **details**                  |
+|----------------------|---------------|------------------------------|
+| id                   |   integer     | not null, primary key        |
+| channel_name         |   string      | not null                     |
+| channel_description  |   string      |                              |
+| follower_count       |   integer     |                              |
+| created_at           |   dateTime    | not null                     |
+| updated_at           |   dateTime    | not null                     |
+| owner_id             |   integer     | not null,indexed,foreign key |
+
++ index on `owner_id, unique: true`
++ `has_many follows`
++ `has_many followers`
++ `belongs_to owner
 
   
 ## `followers`
