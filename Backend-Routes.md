@@ -14,20 +14,12 @@
 + `POST /api/session` - log in
 + `DELETE /api/session` - log out
 
-### `videos`
-+ `GET /api/vods` - returns relevant vods 
-+ `GET /api/vods/:id` - returns a specific vod
-+ `POST /api/vods` - creates a vod
-+ `PATCH /api/vods/:id` - edit a vod (title and description)
-+ `DELETE /api/vod/:id` - remove a vod
+### `follows`
++ `GET /api/user/:user_id/follows` - returns an index of the users followed_channels
++ `POST /api/follows` - follow a channel
++ `DELETE /api/follows` - unfollow a channel
 
-### `follow`
-+ `GET /api/follows` - show a users followers (filtered by the user_id in params)
-+ `POST /api/follows` - follow a user
-+ `DELETE /api/follows/:id` - unfollow a user
-
-### `subscribe`
-+ `GET /api/subscribe` - show a users subscribers (filtered by the user_id in params)
-+ `POST /api/subscribe` - subscribe to a user
-+ `DELETE /api/subscribe/:id` - unsubscribe from a user
+### `channels`
++ `GET /api/channels` - returns an index of all of the channels
++ `PATCH /api/channels/:id` - updates aspects of a user's channel
 
