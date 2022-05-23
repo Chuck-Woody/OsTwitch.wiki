@@ -35,35 +35,20 @@
 + index on `owner_id, unique: true`
 + `has_many follows`
 + `has_many followers`
-+ `belongs_to owner
++ `belongs_to owner`
 
   
-## `followers`
+## `follows`
 | **column name** | **data type** | **details**                   |
 |-----------------|---------------|-------------------------------|
 | id              | integer       | not null, primary key         |
-| user_id         | integer       | not null,indexed,foreign key  |
+| channel_id      | integer       | not null,indexed,foreign key  |
 | follower_id     | integer       | not null,indexed, foreign key |
 | created_at      | dateTime      | not null                      |
 | updated_at      | dateTime      | not null                      |
 
-+ `user_id` references `users`  
++ `channel_id` references `users`  
 + `follower_id` references `users`
-+ index on `[:follower_id, :user_id]`
-+ `belongs_to user`
-+ `has_many followed_users`
++ `belongs_to :channel_followed`
++ `belongs_to :follower`
 
-## `subscribers`
-| **column name** | **data type** | **details**                   |
-|-----------------|---------------|-------------------------------|
-| id              | integer       | not null, primary key         |
-| user_id         | integer       | not null,indexed,foreign key  |
-| subscriber_id   | integer       | not null,indexed, foreign key |
-| created_at      | dateTime      | not null                      |
-| updated_at      | dateTime      | not null                      |
-
-+ `user_id` references `users`  
-+ `subscriber_id` references `users`
-+ index on `[:subscriber_id, :user_id]`
-+ `belongs_to user`
-+ `has_many subscribed_users`
