@@ -37,7 +37,6 @@
 + `has_many followers`
 + `belongs_to owner`
 
-  
 ## `follows`
 | **column name** | **data type** | **details**                   |
 |-----------------|---------------|-------------------------------|
@@ -51,4 +50,18 @@
 + `follower_id` references `users`
 + `belongs_to :channel_followed`
 + `belongs_to :follower`
+
+## `vods`
+| **column name** | **data type** | **details**                   |
+|-----------------|---------------|-------------------------------|
+| id              | integer       | not null, primary key         |
+| channel_id      | integer       | not null,indexed,foreign key  |
+| title           | string        | not null                      |
+| category        | string        | not null                      |
+| created_at      | dateTime      | not null                      |
+| updated_at      | dateTime      | not null                      |
+
++ `channel_id` references `users`  
++ `belongs_to :channel`
+
 
